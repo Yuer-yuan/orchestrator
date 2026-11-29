@@ -24,7 +24,7 @@ bash "$academic_search_skill_dir/scripts/check-deps.sh"
 arXiv、Semantic Scholar、PubMed、Papers with Code 等 API 平台无需 Chrome 远程调试即可使用。
 
 **S2 API Key（强烈建议）**：无 Key 时 S2 速率上限极低，单 session 多次调用必触发 429。免费注册即可获得更高配额：<https://www.semanticscholar.org/product/api#api-key-form>.
-当前已有Key，在请求头加 `x-api-key: {s2k-KtxjpKEookp7DCxlkdUPS4WBApp5ZVtULcWan9sG}`，配额每秒一次。
+已配置 Semantic Scholar 凭据时，从环境变量 `SEMANTIC_SCHOLAR_API_KEY` 读取，并通过 `x-api-key` 请求头传入。
 
 ## 搜索哲学
 
