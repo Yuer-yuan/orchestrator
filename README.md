@@ -1,8 +1,10 @@
 # RSI Research Orchestrator
 
-RSI stands for *recursive self-improvement*, an aspiration for this project.
+**on-going**
 
-The author has tested only the **method → evaluation** portion of this workflow. The repository also includes optional skills for tasks such as literature search, figure preparation, and manuscript review.
+This workflow is an early step toward *recursive self-improvement* (RSI). The author has tested only the **method → evaluation** portion.
+
+The repository also includes optional skills for tasks such as literature search, figure preparation, and manuscript review.
 
 ## Quick start
 
