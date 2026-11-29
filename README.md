@@ -1,8 +1,8 @@
-# RSI Research Orchestrator
+# Research Orchestrator
 
 **on-going**
 
-This workflow is an early step toward *recursive self-improvement* (RSI). The author has tested only the **method → evaluation** portion.
+The author has tested only the **method → evaluation** portion of this workflow.
 
 The repository also includes optional skills for tasks such as literature search, figure preparation, and manuscript review.
 
@@ -13,7 +13,7 @@ git clone --recurse-submodules https://github.com/Yuer-yuan/orchestrator.git
 cd orchestrator
 ```
 
-1. In your project's `.agents/skills/`, add a symlink for each skill you use, starting with [`skills/rsi-research-orchestrator/`](skills/rsi-research-orchestrator/).
+1. In your project's `.agents/skills/`, add a symlink for each skill you use, starting with the [research orchestrator](skills/rsi-research-orchestrator/).
 2. Set your project's rules with the [constitution template](skills/rsi-research-orchestrator/templates/constitution-template.md) and plan the first experiment with the [milestone template](skills/rsi-research-orchestrator/templates/milestone-plan-template.md).
 3. Start the builder and auditor in separate `tmux` panes. Adapt the [dispatch prompts](skills/rsi-research-orchestrator/templates/dispatch-prompts.md) and use the [tmux and SSH guide](skills/rsi-research-orchestrator/references/remote-and-tmux-ops.md) for handoffs.
 
@@ -57,7 +57,7 @@ For authenticated Semantic Scholar requests with `academic-search`, read `SEMANT
 
 ## Licenses
 
-RSI uses the repository's [GPL-3.0 license](LICENSE). Third-party components retain their own terms.
+This repository uses the [GPL-3.0 license](LICENSE). Third-party components retain their own terms.
 
 - `academic-search`, `grilling`, and `thesis-figure-skill` use MIT. [Academic Search license](https://github.com/ustc-ai4science/academic-search/blob/main/LICENSE), [Grilling license](https://github.com/mattpocock/skills/blob/main/LICENSE), [thesis-figure-skill license](https://github.com/0xE1337/thesis-figure-skill/blob/main/LICENSE).
 - Superpowers uses MIT. [Superpowers license](https://github.com/obra/superpowers/blob/main/LICENSE).
