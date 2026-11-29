@@ -1,4 +1,6 @@
-# RSI — Research Systems Intelligence Skill Kit
+# RSI Research Orchestrator
+
+RSI stands for *recursive self-improvement*, an aspiration for this project.
 
 The author has tested only the **method → evaluation** portion of this workflow. The repository also includes optional skills for tasks such as literature search, figure preparation, and manuscript review.
 
@@ -7,10 +9,9 @@ The author has tested only the **method → evaluation** portion of this workflo
 ```bash
 git clone --recurse-submodules https://github.com/Yuer-yuan/orchestrator.git
 cd orchestrator
-rsi_root="$(pwd -P)"
 ```
 
-1. Add [`rsi-research-orchestrator`](skills/rsi-research-orchestrator/SKILL.md) to your agent's skill directory using one of the installation options below.
+1. In your project's `.agents/skills/`, add a symlink for each skill you use, starting with [`skills/rsi-research-orchestrator/`](skills/rsi-research-orchestrator/).
 2. Set your project's rules with the [constitution template](skills/rsi-research-orchestrator/templates/constitution-template.md) and plan the first experiment with the [milestone template](skills/rsi-research-orchestrator/templates/milestone-plan-template.md).
 3. Start the builder and auditor in separate `tmux` panes. Adapt the [dispatch prompts](skills/rsi-research-orchestrator/templates/dispatch-prompts.md) and use the [tmux and SSH guide](skills/rsi-research-orchestrator/references/remote-and-tmux-ops.md) for handoffs.
 
@@ -25,7 +26,7 @@ The orchestrator records the baseline and evaluation criteria for a milestone. T
 ## Companion skills
 
 - For systems benchmarking, see [systems-research-velocity](skills/systems-research-velocity/SKILL.md).
-- For importing a paper from PDF or HTML, see [paper-ingest](skills/paper-ingest/SKILL.md).
+- For importing a paper from PDF or HTML, see [paper-ingest](skills/paper-ingest/SKILL.md) and its [PDF conversion requirements](skills/paper-ingest/references/environment.md).
 
 ### Third-party skill directories
 
@@ -40,7 +41,7 @@ git submodule update --init
 
 To fetch upstream changes locally between syncs, run `git submodule update --init --remote`.
 
-| Directory to mount (relative to this checkout) | Upstream source |
+| Skill directory (relative to this checkout) | Upstream source |
 |---|---|
 | `skills/mattpocock-skills/skills/productivity/grilling` | [Matt Pocock's skills](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling) |
 | `skills/academic-research-skills-codex/skills/academic-research-suite` | [ARS-Codex](https://github.com/Imbad0202/academic-research-skills-codex/tree/main/skills/academic-research-suite) |
@@ -50,41 +51,7 @@ To fetch upstream changes locally between syncs, run `git submodule update --ini
 | `skills/superpowers/skills/writing-plans` | [Superpowers](https://github.com/obra/superpowers/tree/main/skills/writing-plans) |
 | `skills/thesis-figure-skill/skills/thesis-figure-skill` | [thesis-figure-skill](https://github.com/0xE1337/thesis-figure-skill/tree/main/skills/thesis-figure-skill) |
 
-Codex registers the namespaced entries as `mattpocock-skills:grilling`, `superpowers:brainstorming`, and `superpowers:writing-plans`.
-
 For authenticated Semantic Scholar requests with `academic-search`, read `SEMANTIC_SCHOLAR_API_KEY` from your local environment and pass it as the `x-api-key` request header.
-
----
-
-## Mount and deploy
-
-### Option A — Antigravity (AGY)
-Symlink the core skill into your project's `.agents/skills/` directory. Replace `/path/to/project` with your project's path.
-```bash
-mkdir -p /path/to/project/.agents/skills
-ln -s "$rsi_root/skills/rsi-research-orchestrator" /path/to/project/.agents/skills/
-```
-
-### Option B — Claude Code (Local or Remote Server)
-```bash
-mkdir -p ~/.claude/skills
-ln -s "$rsi_root/skills/rsi-research-orchestrator" ~/.claude/skills/
-```
-
-To add a third-party skill, link the directory listed in the table above. For example, use `ln -s "$rsi_root/skills/superpowers/skills/brainstorming" ~/.claude/skills/` for Superpowers' `brainstorming`.
-
-### Option C — Sync to a Remote Research Server
-Initialize the submodules you want to copy, then sync the checkout to a fresh destination on the server.
-
-```bash
-rsync -avz --exclude=.git "$rsi_root/" user@remote-server:~/rsi/
-```
-Mount the selected skill directories on the server, or check a remote worker pane from the laptop:
-```bash
-TMUX_HOST="user@remote-server" "$rsi_root/skills/rsi-research-orchestrator/scripts/tmux_orchestrator.sh" status proj:0.0
-```
-
-The `paper-ingest` skill's HTML conversion runs locally. PDF conversion requires a separate `docling-converter` helper and an SSH-accessible Docling environment. [Paper ingest dependencies](skills/paper-ingest/references/environment.md).
 
 ## Licenses
 
