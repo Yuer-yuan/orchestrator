@@ -1,0 +1,39 @@
+name: Sync skill submodules
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .gitmodules
+      - .github/workflows/sync-submodules.yml
+
+permissions:
+  contents: write
+
+concurrency: sync-skill-submodules
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+
+      - name: Update submodules from their tracked branches
+        run: git submodule update --init --remote --checkout --depth 1 --jobs 6
+
+      - name: Commit changed revisions
+        run: |
+          git add --update -- skills/
+          if git diff --cached --quiet; then
+            echo "Skill submodules are up to date."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update skill submodules'
+          git push origin HEAD:main

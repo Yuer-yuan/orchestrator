@@ -2,23 +2,29 @@
 	path = skills/mattpocock-skills
 	url = https://github.com/mattpocock/skills.git
 	shallow = true
+	branch = main
 [submodule "academic-research-skills-codex"]
 	path = skills/academic-research-skills-codex
 	url = https://github.com/Imbad0202/academic-research-skills-codex.git
 	shallow = true
+	branch = main
 [submodule "academic-search"]
 	path = skills/academic-search
 	url = https://github.com/ustc-ai4science/academic-search.git
 	shallow = true
+	branch = main
 [submodule "supervisor-skills"]
 	path = skills/supervisor-skills
 	url = https://github.com/HKUSTDial/Supervisor-Skills.git
 	shallow = true
+	branch = main
 [submodule "superpowers"]
 	path = skills/superpowers
 	url = https://github.com/obra/superpowers.git
 	shallow = true
+	branch = main
 [submodule "thesis-figure-skill"]
 	path = skills/thesis-figure-skill
 	url = https://github.com/0xE1337/thesis-figure-skill.git
 	shallow = true
+	branch = main

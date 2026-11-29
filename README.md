@@ -29,21 +29,26 @@ The orchestrator records the baseline and evaluation criteria for a milestone. T
 
 ### Third-party skill directories
 
-Each third-party repository is a Git submodule under `skills/`. When migrating a clone that already initialized the previous layout, run `git submodule deinit --all` before `git pull --ff-only`. Initialize the modules at their recorded revisions with the following command.
+Each third-party repository is a Git submodule under `skills/`. Every six hours, [Sync skill submodules](https://github.com/Yuer-yuan/orchestrator/actions/workflows/sync-submodules.yml) checks the upstream `main` branches and commits changed revisions to this repository.
+
+To use the synced revisions in an existing clone, run the commands below. If your clone still uses the previous submodule layout, run `git submodule deinit --all` first.
 
 ```bash
-git submodule update --init --depth 1
+git pull --ff-only
+git submodule update --init
 ```
 
-| Directory to mount (relative to this checkout) | Source revision |
+To fetch upstream changes locally between syncs, run `git submodule update --init --remote`.
+
+| Directory to mount (relative to this checkout) | Upstream source |
 |---|---|
-| `skills/mattpocock-skills/skills/productivity/grilling` | [Matt Pocock's skills `bbadaa6`](https://github.com/mattpocock/skills/tree/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/productivity/grilling) |
-| `skills/academic-research-skills-codex/skills/academic-research-suite` | [ARS-Codex `v3.24.5+codex.1`](https://github.com/Imbad0202/academic-research-skills-codex/releases/tag/v3.24.5%2Bcodex.1) |
-| `skills/academic-search` | [Academic Search `v1.4.0` (`b9b692e`)](https://github.com/ustc-ai4science/academic-search/commit/b9b692ed1334c858eb42d1f2710ccfcae1a43eb8) |
-| `skills/supervisor-skills/skills/idea-evaluator` | [Supervisor-Skills `364d962`](https://github.com/HKUSTDial/Supervisor-Skills/tree/364d96236dab51eacbeb45bcfb56ebd7e3938d5c/skills/idea-evaluator) |
-| `skills/superpowers/skills/brainstorming` | [Superpowers `v7.0.2`](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming) |
-| `skills/superpowers/skills/writing-plans` | [Superpowers `v7.0.2`](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-plans) |
-| `skills/thesis-figure-skill/skills/thesis-figure-skill` | [thesis-figure-skill `51fa02d`](https://github.com/0xE1337/thesis-figure-skill/tree/51fa02d54bc4dd908e8f9e7374bbf5356ea07186/skills/thesis-figure-skill) |
+| `skills/mattpocock-skills/skills/productivity/grilling` | [Matt Pocock's skills](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling) |
+| `skills/academic-research-skills-codex/skills/academic-research-suite` | [ARS-Codex](https://github.com/Imbad0202/academic-research-skills-codex/tree/main/skills/academic-research-suite) |
+| `skills/academic-search` | [Academic Search](https://github.com/ustc-ai4science/academic-search) |
+| `skills/supervisor-skills/skills/idea-evaluator` | [Supervisor-Skills](https://github.com/HKUSTDial/Supervisor-Skills/tree/main/skills/idea-evaluator) |
+| `skills/superpowers/skills/brainstorming` | [Superpowers](https://github.com/obra/superpowers/tree/main/skills/brainstorming) |
+| `skills/superpowers/skills/writing-plans` | [Superpowers](https://github.com/obra/superpowers/tree/main/skills/writing-plans) |
+| `skills/thesis-figure-skill/skills/thesis-figure-skill` | [thesis-figure-skill](https://github.com/0xE1337/thesis-figure-skill/tree/main/skills/thesis-figure-skill) |
 
 Codex registers the namespaced entries as `mattpocock-skills:grilling`, `superpowers:brainstorming`, and `superpowers:writing-plans`.
 
@@ -85,7 +90,7 @@ The `paper-ingest` skill's HTML conversion runs locally. PDF conversion requires
 
 RSI uses the repository's [GPL-3.0 license](LICENSE). Third-party components retain their own terms.
 
-- `academic-search`, `grilling`, and `thesis-figure-skill` use MIT. [Academic Search license](https://github.com/ustc-ai4science/academic-search/blob/b9b692ed1334c858eb42d1f2710ccfcae1a43eb8/LICENSE), [Grilling license](https://github.com/mattpocock/skills/blob/bbadaa631c37af594e5a05c9cefacd9956136b18/LICENSE), [thesis-figure-skill license](https://github.com/0xE1337/thesis-figure-skill/blob/51fa02d54bc4dd908e8f9e7374bbf5356ea07186/LICENSE).
-- Superpowers uses MIT. [Superpowers license](https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/LICENSE).
-- `idea-evaluator` uses CC BY-NC-SA 4.0. [Supervisor-Skills license](https://github.com/HKUSTDial/Supervisor-Skills/blob/364d96236dab51eacbeb45bcfb56ebd7e3938d5c/LICENSE).
-- ARS-Codex and its bundled ARS and Experiment Agent sources use CC BY-NC 4.0. [ARS-Codex license](https://github.com/Imbad0202/academic-research-skills-codex/blob/5209413f5677b8b3b545ed2b2ea5bd264cc114c6/LICENSE), [upstream source revisions](https://github.com/Imbad0202/academic-research-skills-codex/blob/5209413f5677b8b3b545ed2b2ea5bd264cc114c6/skills/academic-research-suite/manifest.json).
+- `academic-search`, `grilling`, and `thesis-figure-skill` use MIT. [Academic Search license](https://github.com/ustc-ai4science/academic-search/blob/main/LICENSE), [Grilling license](https://github.com/mattpocock/skills/blob/main/LICENSE), [thesis-figure-skill license](https://github.com/0xE1337/thesis-figure-skill/blob/main/LICENSE).
+- Superpowers uses MIT. [Superpowers license](https://github.com/obra/superpowers/blob/main/LICENSE).
+- `idea-evaluator` uses CC BY-NC-SA 4.0. [Supervisor-Skills license](https://github.com/HKUSTDial/Supervisor-Skills/blob/main/LICENSE).
+- ARS-Codex and its bundled ARS and Experiment Agent sources use CC BY-NC 4.0. [ARS-Codex license](https://github.com/Imbad0202/academic-research-skills-codex/blob/main/LICENSE), [upstream source revisions](https://github.com/Imbad0202/academic-research-skills-codex/blob/main/skills/academic-research-suite/manifest.json).
