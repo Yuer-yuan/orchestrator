@@ -48,6 +48,21 @@ Covers the full **Idea → Literature → Experimentation → Figures → Paper 
 | **Scientific Diagrams** | `draw-science` + `research-draw` + `add-svg` | Publication-style scientific flowcharts, graphical abstracts, and custom SVG glyphs in editable `.drawio` / SVG / PDF format. |
 | **Writing & Peer Review** | `academic-research-suite` | Full ARS research-to-paper suite: literature review, outline, abstract, drafting, citation/integrity check, simulated peer review, and rebuttal audit. |
 
+### Optional upstream skills
+
+`grilling` and `academic-research-suite` are available through Git submodules. From a Git clone, run this after cloning or pulling an update when you need either skill.
+
+```bash
+git submodule update --init --depth 1
+```
+
+| Skill entry | Submodule | Pinned upstream version |
+|---|---|---|
+| `skills/grilling` | `.upstream/mattpocock-skills` | [`bbadaa6`](https://github.com/mattpocock/skills/tree/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/productivity/grilling) |
+| `skills/academic-research-suite` | `.upstream/ars-codex` | [`v3.24.5+codex.1`](https://github.com/Imbad0202/academic-research-skills-codex/releases/tag/v3.24.5%2Bcodex.1) |
+
+To initialize one skill, append its submodule path to the command. A local entry preserves the `$grilling` invocation, and `skills/academic-research-suite` links to the upstream skill directory. The same mount paths work on macOS and Linux. A plain clone is sufficient for the core RSI workflow.
+
 ---
 
 ## 3. How to Mount & Deploy (Local or Remote Server)
@@ -68,6 +83,9 @@ ln -s "$rsi_root/skills/rsi-research-orchestrator" ~/.claude/skills/
 Symlink additional skill directories the same way as your project needs them.
 
 ### Option C — Sync to a Remote Research Server
+Initialize any upstream skills you want to copy before running `rsync`.
+If the server has an older RSI copy with a bundled `skills/academic-research-suite/` directory, sync to a fresh destination such as `~/rsi-upstream/`. This lets the new relative symlink coexist with the old copy.
+
 ```bash
 rsync -avz --exclude=.git "$rsi_root/" user@remote-server:~/rsi/
 ```
@@ -80,9 +98,9 @@ The `paper-ingest` skill's HTML conversion runs locally. PDF conversion requires
 
 ## Licenses
 
-RSI uses the repository's [GPL-3.0 license](LICENSE). Bundled components with their own license retain their terms.
+RSI uses the repository's [GPL-3.0 license](LICENSE). Third-party components retain their own terms.
 
-- `academic-search` and `grilling` use MIT. [Academic Search license](skills/academic-search/LICENSE), [Grilling license](skills/grilling/LICENSE).
+- `academic-search` and `grilling` use MIT. [Academic Search license](skills/academic-search/LICENSE), [Grilling upstream license](https://github.com/mattpocock/skills/blob/bbadaa631c37af594e5a05c9cefacd9956136b18/LICENSE).
 - `brainstorming` and `writing-plans` are adapted from Superpowers, which uses MIT. [Superpowers source and license](https://github.com/obra/superpowers/blob/main/LICENSE).
 - `idea-evaluator` declares CC BY 4.0. [Idea Evaluator](skills/idea-evaluator/SKILL.md).
-- The ARS and Experiment Agent sources bundled under `academic-research-suite/ars/` use CC BY-NC 4.0. [ARS license](skills/academic-research-suite/ars/LICENSE), [Experiment Agent license](skills/academic-research-suite/ars/experiment-agent/LICENSE), [upstream source revisions](skills/academic-research-suite/manifest.json).
+- ARS-Codex and its bundled ARS and Experiment Agent sources use CC BY-NC 4.0. [ARS-Codex license](https://github.com/Imbad0202/academic-research-skills-codex/blob/5209413f5677b8b3b545ed2b2ea5bd264cc114c6/LICENSE), [upstream source revisions](https://github.com/Imbad0202/academic-research-skills-codex/blob/5209413f5677b8b3b545ed2b2ea5bd264cc114c6/skills/academic-research-suite/manifest.json).

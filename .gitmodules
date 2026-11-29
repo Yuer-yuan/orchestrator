@@ -1,0 +1,8 @@
+[submodule ".upstream/mattpocock-skills"]
+	path = .upstream/mattpocock-skills
+	url = https://github.com/mattpocock/skills.git
+	shallow = true
+[submodule ".upstream/ars-codex"]
+	path = .upstream/ars-codex
+	url = https://github.com/Imbad0202/academic-research-skills-codex.git
+	shallow = true
