@@ -1,1 +1,0 @@
-../../.upstream/superpowers/skills/brainstorming/visual-companion.md

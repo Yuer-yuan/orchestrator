@@ -1,28 +1,28 @@
-[submodule ".upstream/mattpocock-skills"]
-	path = .upstream/mattpocock-skills
+[submodule "mattpocock-skills"]
+	path = skills/mattpocock-skills
 	url = https://github.com/mattpocock/skills.git
 	shallow = true
-[submodule ".upstream/ars-codex"]
-	path = .upstream/ars-codex
+[submodule "academic-research-skills-codex"]
+	path = skills/academic-research-skills-codex
 	url = https://github.com/Imbad0202/academic-research-skills-codex.git
 	shallow = true
-[submodule ".upstream/academic-search"]
-	path = .upstream/academic-search
+[submodule "academic-search"]
+	path = skills/academic-search
 	url = https://github.com/ustc-ai4science/academic-search.git
 	shallow = true
-[submodule ".upstream/supervisor-skills"]
-	path = .upstream/supervisor-skills
+[submodule "supervisor-skills"]
+	path = skills/supervisor-skills
 	url = https://github.com/HKUSTDial/Supervisor-Skills.git
 	shallow = true
-[submodule ".upstream/superpowers"]
-	path = .upstream/superpowers
+[submodule "superpowers"]
+	path = skills/superpowers
 	url = https://github.com/obra/superpowers.git
 	shallow = true
-[submodule ".upstream/systems-paper-figurecraft"]
-	path = .upstream/systems-paper-figurecraft
+[submodule "systems-paper-figurecraft"]
+	path = skills/systems-paper-figurecraft
 	url = https://github.com/Jinghao-coding/systems-paper-figurecraft.git
 	shallow = true
-[submodule ".upstream/research-drawio-skill"]
-	path = .upstream/research-drawio-skill
+[submodule "research-drawio-skill"]
+	path = skills/research-drawio-skill
 	url = https://github.com/QIANJINYDX/research-drawio-skill.git
 	shallow = true
