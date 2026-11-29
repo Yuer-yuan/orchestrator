@@ -50,7 +50,7 @@ Covers the full **Idea → Literature → Experimentation → Figures → Paper 
 
 ### Optional upstream skills
 
-`grilling` and `academic-research-suite` are available through Git submodules. From a Git clone, run this after cloning or pulling an update when you need either skill.
+The upstream skills below use Git submodules. From a Git clone, run this after cloning or pulling an update to make them available.
 
 ```bash
 git submodule update --init --depth 1
@@ -58,10 +58,17 @@ git submodule update --init --depth 1
 
 | Skill entry | Submodule | Pinned upstream version |
 |---|---|---|
-| `skills/grilling` | `.upstream/mattpocock-skills` | [`bbadaa6`](https://github.com/mattpocock/skills/tree/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/productivity/grilling) |
-| `skills/academic-research-suite` | `.upstream/ars-codex` | [`v3.24.5+codex.1`](https://github.com/Imbad0202/academic-research-skills-codex/releases/tag/v3.24.5%2Bcodex.1) |
+| `grilling` | `.upstream/mattpocock-skills` | [Matt Pocock's skills `bbadaa6`](https://github.com/mattpocock/skills/tree/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/productivity/grilling) |
+| `academic-research-suite` | `.upstream/ars-codex` | [ARS-Codex `v3.24.5+codex.1`](https://github.com/Imbad0202/academic-research-skills-codex/releases/tag/v3.24.5%2Bcodex.1) |
+| `academic-search` | `.upstream/academic-search` | [Academic Search `v1.4.0` (`b9b692e`)](https://github.com/ustc-ai4science/academic-search/commit/b9b692ed1334c858eb42d1f2710ccfcae1a43eb8) |
+| `idea-evaluator` | `.upstream/supervisor-skills` | [Supervisor-Skills `364d962`](https://github.com/HKUSTDial/Supervisor-Skills/tree/364d96236dab51eacbeb45bcfb56ebd7e3938d5c/skills/idea-evaluator) |
+| `brainstorming`, `writing-plans` | `.upstream/superpowers` | [Superpowers `v7.0.2`](https://github.com/obra/superpowers/releases/tag/v7.0.2) |
+| `systems-paper-figurecraft` | `.upstream/systems-paper-figurecraft` | [Systems Paper Figurecraft `d4bd2f6`](https://github.com/Jinghao-coding/systems-paper-figurecraft/tree/d4bd2f66267eae95aba531be4da6d111c613e8a7) |
+| `add-svg`, `draw-science`, `research-draw` | `.upstream/research-drawio-skill` | [Research Drawio `8619cb9`](https://github.com/QIANJINYDX/research-drawio-skill/tree/8619cb9bef57a940ca1d5c54210dee87dbe067a0) |
 
-To initialize one skill, append its submodule path to the command. A local entry preserves the `$grilling` invocation, and `skills/academic-research-suite` links to the upstream skill directory. The same mount paths work on macOS and Linux. A plain clone is sufficient for the core RSI workflow.
+To initialize one dependency, append its submodule path to the command. Mount skills from their existing `skills/<name>` paths on macOS and Linux. Local entry points preserve the `grilling`, `brainstorming`, and `writing-plans` invocation names and link the Superpowers workflow to RSI's templates. A plain clone includes the core orchestrator, `systems-research-velocity`, and `paper-ingest`.
+
+For authenticated Semantic Scholar requests with `academic-search`, read `SEMANTIC_SCHOLAR_API_KEY` from your local environment and pass it as the `x-api-key` request header.
 
 ---
 
@@ -84,12 +91,12 @@ Symlink additional skill directories the same way as your project needs them.
 
 ### Option C — Sync to a Remote Research Server
 Initialize any upstream skills you want to copy before running `rsync`.
-If the server has an older RSI copy with a bundled `skills/academic-research-suite/` directory, sync to a fresh destination such as `~/rsi-upstream/`. This lets the new relative symlink coexist with the old copy.
+If the server has an older RSI copy with bundled skill directories, sync to a fresh destination such as `~/rsi-upstream/`. This preserves the older files and lets the updated checkout use relative symlinks.
 
 ```bash
-rsync -avz --exclude=.git "$rsi_root/" user@remote-server:~/rsi/
+rsync -avz --exclude=.git "$rsi_root/" user@remote-server:~/rsi-upstream/
 ```
-Then run the Orchestrator (Claude / Antigravity / remote coordinator) with `~/rsi/skills/` mounted, driving remote `tmux` worker sessions locally on the server—or drive them from your laptop via:
+Then run the Orchestrator (Claude / Antigravity / remote coordinator) with `~/rsi-upstream/skills/` mounted, driving remote `tmux` worker sessions locally on the server—or drive them from your laptop via:
 ```bash
 TMUX_HOST="user@remote-server" "$rsi_root/skills/rsi-research-orchestrator/scripts/tmux_orchestrator.sh" status proj:0.0
 ```
@@ -100,7 +107,7 @@ The `paper-ingest` skill's HTML conversion runs locally. PDF conversion requires
 
 RSI uses the repository's [GPL-3.0 license](LICENSE). Third-party components retain their own terms.
 
-- `academic-search` and `grilling` use MIT. [Academic Search license](skills/academic-search/LICENSE), [Grilling upstream license](https://github.com/mattpocock/skills/blob/bbadaa631c37af594e5a05c9cefacd9956136b18/LICENSE).
-- `brainstorming` and `writing-plans` are adapted from Superpowers, which uses MIT. [Superpowers source and license](https://github.com/obra/superpowers/blob/main/LICENSE).
-- `idea-evaluator` declares CC BY 4.0. [Idea Evaluator](skills/idea-evaluator/SKILL.md).
+- `academic-search`, `grilling`, and `systems-paper-figurecraft` use MIT. [Academic Search license](https://github.com/ustc-ai4science/academic-search/blob/b9b692ed1334c858eb42d1f2710ccfcae1a43eb8/LICENSE), [Grilling license](https://github.com/mattpocock/skills/blob/bbadaa631c37af594e5a05c9cefacd9956136b18/LICENSE), [Systems Paper Figurecraft license](https://github.com/Jinghao-coding/systems-paper-figurecraft/blob/d4bd2f66267eae95aba531be4da6d111c613e8a7/LICENSE).
+- Superpowers uses MIT. [Superpowers license](https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/LICENSE).
+- `idea-evaluator` uses CC BY-NC-SA 4.0. [Supervisor-Skills license](https://github.com/HKUSTDial/Supervisor-Skills/blob/364d96236dab51eacbeb45bcfb56ebd7e3938d5c/LICENSE).
 - ARS-Codex and its bundled ARS and Experiment Agent sources use CC BY-NC 4.0. [ARS-Codex license](https://github.com/Imbad0202/academic-research-skills-codex/blob/5209413f5677b8b3b545ed2b2ea5bd264cc114c6/LICENSE), [upstream source revisions](https://github.com/Imbad0202/academic-research-skills-codex/blob/5209413f5677b8b3b545ed2b2ea5bd264cc114c6/skills/academic-research-suite/manifest.json).
