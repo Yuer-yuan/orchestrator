@@ -18,11 +18,7 @@
 	path = skills/superpowers
 	url = https://github.com/obra/superpowers.git
 	shallow = true
-[submodule "systems-paper-figurecraft"]
-	path = skills/systems-paper-figurecraft
-	url = https://github.com/Jinghao-coding/systems-paper-figurecraft.git
-	shallow = true
-[submodule "research-drawio-skill"]
-	path = skills/research-drawio-skill
-	url = https://github.com/QIANJINYDX/research-drawio-skill.git
+[submodule "thesis-figure-skill"]
+	path = skills/thesis-figure-skill
+	url = https://github.com/0xE1337/thesis-figure-skill.git
 	shallow = true

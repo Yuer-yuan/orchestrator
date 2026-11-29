@@ -43,10 +43,7 @@ git submodule update --init --depth 1
 | `skills/supervisor-skills/skills/idea-evaluator` | [Supervisor-Skills `364d962`](https://github.com/HKUSTDial/Supervisor-Skills/tree/364d96236dab51eacbeb45bcfb56ebd7e3938d5c/skills/idea-evaluator) |
 | `skills/superpowers/skills/brainstorming` | [Superpowers `v7.0.2`](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming) |
 | `skills/superpowers/skills/writing-plans` | [Superpowers `v7.0.2`](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-plans) |
-| `skills/systems-paper-figurecraft/skills/systems-paper-figurecraft` | [Systems Paper Figurecraft `d4bd2f6`](https://github.com/Jinghao-coding/systems-paper-figurecraft/tree/d4bd2f66267eae95aba531be4da6d111c613e8a7/skills/systems-paper-figurecraft) |
-| `skills/research-drawio-skill/skills/add-svg` | [Research Drawio `8619cb9`](https://github.com/QIANJINYDX/research-drawio-skill/tree/8619cb9bef57a940ca1d5c54210dee87dbe067a0/skills/add-svg) |
-| `skills/research-drawio-skill/skills/draw-science` | [Research Drawio `8619cb9`](https://github.com/QIANJINYDX/research-drawio-skill/tree/8619cb9bef57a940ca1d5c54210dee87dbe067a0/skills/draw-science) |
-| `skills/research-drawio-skill/skills/research-draw` | [Research Drawio `8619cb9`](https://github.com/QIANJINYDX/research-drawio-skill/tree/8619cb9bef57a940ca1d5c54210dee87dbe067a0/skills/research-draw) |
+| `skills/thesis-figure-skill/skills/thesis-figure-skill` | [thesis-figure-skill `51fa02d`](https://github.com/0xE1337/thesis-figure-skill/tree/51fa02d54bc4dd908e8f9e7374bbf5356ea07186/skills/thesis-figure-skill) |
 
 Codex registers the namespaced entries as `mattpocock-skills:grilling`, `superpowers:brainstorming`, and `superpowers:writing-plans`.
 
@@ -88,7 +85,7 @@ The `paper-ingest` skill's HTML conversion runs locally. PDF conversion requires
 
 RSI uses the repository's [GPL-3.0 license](LICENSE). Third-party components retain their own terms.
 
-- `academic-search`, `grilling`, and `systems-paper-figurecraft` use MIT. [Academic Search license](https://github.com/ustc-ai4science/academic-search/blob/b9b692ed1334c858eb42d1f2710ccfcae1a43eb8/LICENSE), [Grilling license](https://github.com/mattpocock/skills/blob/bbadaa631c37af594e5a05c9cefacd9956136b18/LICENSE), [Systems Paper Figurecraft license](https://github.com/Jinghao-coding/systems-paper-figurecraft/blob/d4bd2f66267eae95aba531be4da6d111c613e8a7/LICENSE).
+- `academic-search`, `grilling`, and `thesis-figure-skill` use MIT. [Academic Search license](https://github.com/ustc-ai4science/academic-search/blob/b9b692ed1334c858eb42d1f2710ccfcae1a43eb8/LICENSE), [Grilling license](https://github.com/mattpocock/skills/blob/bbadaa631c37af594e5a05c9cefacd9956136b18/LICENSE), [thesis-figure-skill license](https://github.com/0xE1337/thesis-figure-skill/blob/51fa02d54bc4dd908e8f9e7374bbf5356ea07186/LICENSE).
 - Superpowers uses MIT. [Superpowers license](https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/LICENSE).
 - `idea-evaluator` uses CC BY-NC-SA 4.0. [Supervisor-Skills license](https://github.com/HKUSTDial/Supervisor-Skills/blob/364d96236dab51eacbeb45bcfb56ebd7e3938d5c/LICENSE).
 - ARS-Codex and its bundled ARS and Experiment Agent sources use CC BY-NC 4.0. [ARS-Codex license](https://github.com/Imbad0202/academic-research-skills-codex/blob/5209413f5677b8b3b545ed2b2ea5bd264cc114c6/LICENSE), [upstream source revisions](https://github.com/Imbad0202/academic-research-skills-codex/blob/5209413f5677b8b3b545ed2b2ea5bd264cc114c6/skills/academic-research-suite/manifest.json).
