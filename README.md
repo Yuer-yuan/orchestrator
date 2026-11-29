@@ -1,6 +1,6 @@
 # RSI — Research Systems Intelligence Skill Kit
 
-A collection of skills for academic and systems research on local machines and remote servers. The core workflow pairs a strategic orchestrator with a builder and an independent auditor, using `tmux` and optional SSH for worker handoffs.
+The author has tested only the **method → evaluation** portion of this workflow. The repository also includes optional skills for tasks such as literature search, figure preparation, and manuscript review.
 
 ## Quick start
 
@@ -16,37 +16,16 @@ rsi_root="$(pwd -P)"
 
 ---
 
-## 1. Core Orchestration Skill
+## Method and evaluation
 
-### `skills/rsi-research-orchestrator/`
-Distilled from a real 10-milestone distributed ML-systems campaign (offline simulation + real 4×Jetson hardware). Specifically engineered to compensate for coding agents' two biggest blind spots—**tunnel vision / micro-noise fixation** and **cryptic, hard-to-digest reporting**—while maximizing their deep coding and auditing superpowers:
-- **3-Role Triad**: Orchestrator & Executive Translator (`0.2`) + Builder (`0.0`, `/goal`) + Adversarial Auditor & Git/Cleanup Steward (`0.1`).
-- **Mid-Stage Adversarial Design Review**: Auditor reviews Builder's Phase A time budget and `DESIGN-PROPOSAL.md` *before* production coding begins.
-- **Top-Down + 5% Pareto Gate**: Kill `<5%` illusions with calibrated closed-loop checks before building heavy infrastructure.
-- **Strict 2-Round Stop-Loss & Pivot Pause**: Stop after 2 rounds (and zoom out after 2 consecutive stop-losses) instead of endlessly incrementing patch numbers.
-- **Silent Handoff & Context Hygiene**: Proactive `/compact` between milestones + worker-to-worker handoff with ONE final audited receipt back to the Orchestrator.
-- **Executive Translation Layer**: Turns dense telemetry into plain-language physical intuition, permanent-asset vs. falsified-dead-end accounting, and 2–3 crisp PI choices.
-- **Local & Remote Server Ready**: Includes [`scripts/tmux_orchestrator.sh`](./skills/rsi-research-orchestrator/scripts/tmux_orchestrator.sh) supporting both local `tmux` and remote `TMUX_HOST="user@server"` SSH multiplexing.
+The orchestrator records the baseline and evaluation criteria for a milestone. The builder proposes a method and the auditor reviews the design. The builder then implements the method and runs the comparison. The auditor checks the reported metrics against the raw results.
 
 ---
 
-## 2. Complete Curated Academic Research Companion Skills (`skills/`)
+## Companion skills
 
-Covers the full **Idea → Literature → Experimentation → Figures → Paper → Rebuttal** lifecycle:
-
-| Stage | Skill | What It Does |
-|---|---|---|
-| **Ideation & Critique** | `idea-evaluator` | 5-dimension evaluation (Higher / Faster / Stronger / Cheaper / Broader), novelty check, and fatal-flaws reviewer audit before committing to a paper scope. |
-| **Stress-Testing** | `grilling` | Relentless interactive interrogation to expose weak assumptions, missing baselines, and hidden flaws in a research plan. |
-| **Literature & Reading** | `academic-search` | Multi-database paper search (arXiv, Semantic Scholar, OpenAlex, Crossref, PubMed, IEEE/ACM), citation analysis, and BibTeX export. |
-| **Literature & Reading** | `paper-ingest` | Converts paper PDFs / saved HTML into clean single-column Markdown, images, and structured tables for deep reading. |
-| **Design & Planning** | `brainstorming` | Explores research/design intent and tradeoffs before writing code. |
-| **Design & Planning** | `writing-plans` | Turns specs into crisp, verifiable multi-step engineering plans. |
-| **Systems Execution** | `systems-research-velocity` | Anti-fragmentation playbook: 100%-closed E2E time budget, 5% Pareto gate, calibrated offline replay first, Git-first evolution, 2-round stop-loss. |
-| **Multi-Agent Orchestration** | **`rsi-research-orchestrator`** | **End-to-end 3-role orchestration, Codex failure-mode countermeasures, adversarial review/audit, remote tmux ops, and plain-language PI translation.** |
-| **Paper Figures** | `systems-paper-figurecraft` | Editable publication-grade vector architecture, scheduling, protocol, and mechanism diagrams for computer-systems papers. |
-| **Scientific Diagrams** | `draw-science` + `research-draw` + `add-svg` | Publication-style scientific flowcharts, graphical abstracts, and custom SVG glyphs in editable `.drawio` / SVG / PDF format. |
-| **Writing & Peer Review** | `academic-research-suite` | Full ARS research-to-paper suite: literature review, outline, abstract, drafting, citation/integrity check, simulated peer review, and rebuttal audit. |
+- For systems benchmarking, see [systems-research-velocity](skills/systems-research-velocity/SKILL.md).
+- For importing a paper from PDF or HTML, see [paper-ingest](skills/paper-ingest/SKILL.md).
 
 ### Third-party skill directories
 
@@ -75,7 +54,7 @@ For authenticated Semantic Scholar requests with `academic-search`, read `SEMANT
 
 ---
 
-## 3. How to Mount & Deploy (Local or Remote Server)
+## Mount and deploy
 
 ### Option A — Antigravity (AGY)
 Symlink the core skill into your project's `.agents/skills/` directory. Replace `/path/to/project` with your project's path.
