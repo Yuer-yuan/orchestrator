@@ -1,0 +1,88 @@
+# RSI — Research Systems Intelligence Skill Kit
+
+A collection of skills for academic and systems research on local machines and remote servers. The core workflow pairs a strategic orchestrator with a builder and an independent auditor, using `tmux` and optional SSH for worker handoffs.
+
+## Quick start
+
+```bash
+git clone https://github.com/Yuer-yuan/orchestrator.git
+cd orchestrator
+rsi_root="$(pwd -P)"
+```
+
+1. Add [`rsi-research-orchestrator`](skills/rsi-research-orchestrator/SKILL.md) to your agent's skill directory using one of the installation options below.
+2. Set your project's rules with the [constitution template](skills/rsi-research-orchestrator/templates/constitution-template.md) and plan the first experiment with the [milestone template](skills/rsi-research-orchestrator/templates/milestone-plan-template.md).
+3. Start the builder and auditor in separate `tmux` panes. Adapt the [dispatch prompts](skills/rsi-research-orchestrator/templates/dispatch-prompts.md) and use the [tmux and SSH guide](skills/rsi-research-orchestrator/references/remote-and-tmux-ops.md) for handoffs.
+
+---
+
+## 1. Core Orchestration Skill
+
+### `skills/rsi-research-orchestrator/`
+Distilled from a real 10-milestone distributed ML-systems campaign (offline simulation + real 4×Jetson hardware). Specifically engineered to compensate for coding agents' two biggest blind spots—**tunnel vision / micro-noise fixation** and **cryptic, hard-to-digest reporting**—while maximizing their deep coding and auditing superpowers:
+- **3-Role Triad**: Orchestrator & Executive Translator (`0.2`) + Builder (`0.0`, `/goal`) + Adversarial Auditor & Git/Cleanup Steward (`0.1`).
+- **Mid-Stage Adversarial Design Review**: Auditor reviews Builder's Phase A time budget and `DESIGN-PROPOSAL.md` *before* production coding begins.
+- **Top-Down + 5% Pareto Gate**: Kill `<5%` illusions with calibrated closed-loop checks before building heavy infrastructure.
+- **Strict 2-Round Stop-Loss & Pivot Pause**: Stop after 2 rounds (and zoom out after 2 consecutive stop-losses) instead of endlessly incrementing patch numbers.
+- **Silent Handoff & Context Hygiene**: Proactive `/compact` between milestones + worker-to-worker handoff with ONE final audited receipt back to the Orchestrator.
+- **Executive Translation Layer**: Turns dense telemetry into plain-language physical intuition, permanent-asset vs. falsified-dead-end accounting, and 2–3 crisp PI choices.
+- **Local & Remote Server Ready**: Includes [`scripts/tmux_orchestrator.sh`](./skills/rsi-research-orchestrator/scripts/tmux_orchestrator.sh) supporting both local `tmux` and remote `TMUX_HOST="user@server"` SSH multiplexing.
+
+---
+
+## 2. Complete Curated Academic Research Companion Skills (`skills/`)
+
+Covers the full **Idea → Literature → Experimentation → Figures → Paper → Rebuttal** lifecycle:
+
+| Stage | Skill | What It Does |
+|---|---|---|
+| **Ideation & Critique** | `idea-evaluator` | 5-dimension evaluation (Higher / Faster / Stronger / Cheaper / Broader), novelty check, and fatal-flaws reviewer audit before committing to a paper scope. |
+| **Stress-Testing** | `grilling` | Relentless interactive interrogation to expose weak assumptions, missing baselines, and hidden flaws in a research plan. |
+| **Literature & Reading** | `academic-search` | Multi-database paper search (arXiv, Semantic Scholar, OpenAlex, Crossref, PubMed, IEEE/ACM), citation analysis, and BibTeX export. |
+| **Literature & Reading** | `paper-ingest` | Converts paper PDFs / saved HTML into clean single-column Markdown, images, and structured tables for deep reading. |
+| **Design & Planning** | `brainstorming` | Explores research/design intent and tradeoffs before writing code. |
+| **Design & Planning** | `writing-plans` | Turns specs into crisp, verifiable multi-step engineering plans. |
+| **Systems Execution** | `systems-research-velocity` | Anti-fragmentation playbook: 100%-closed E2E time budget, 5% Pareto gate, calibrated offline replay first, Git-first evolution, 2-round stop-loss. |
+| **Multi-Agent Orchestration** | **`rsi-research-orchestrator`** | **End-to-end 3-role orchestration, Codex failure-mode countermeasures, adversarial review/audit, remote tmux ops, and plain-language PI translation.** |
+| **Paper Figures** | `systems-paper-figurecraft` | Editable publication-grade vector architecture, scheduling, protocol, and mechanism diagrams for computer-systems papers. |
+| **Scientific Diagrams** | `draw-science` + `research-draw` + `add-svg` | Publication-style scientific flowcharts, graphical abstracts, and custom SVG glyphs in editable `.drawio` / SVG / PDF format. |
+| **Writing & Peer Review** | `academic-research-suite` | Full ARS research-to-paper suite: literature review, outline, abstract, drafting, citation/integrity check, simulated peer review, and rebuttal audit. |
+
+---
+
+## 3. How to Mount & Deploy (Local or Remote Server)
+
+### Option A — Antigravity (AGY)
+Point a project's `.agents/skills.json` (or global `~/.gemini/config/skills.json`) to the clone's `skills/` directory, or symlink the core skill into a project's `.agents/skills/` directory. Replace `/path/to/project` with your project's path.
+```bash
+mkdir -p /path/to/project/.agents/skills
+ln -s "$rsi_root/skills/rsi-research-orchestrator" /path/to/project/.agents/skills/
+```
+
+### Option B — Claude Code (Local or Remote Server)
+```bash
+mkdir -p ~/.claude/skills
+ln -s "$rsi_root/skills/rsi-research-orchestrator" ~/.claude/skills/
+```
+
+Symlink additional skill directories the same way as your project needs them.
+
+### Option C — Sync to a Remote Research Server
+```bash
+rsync -avz --exclude=.git "$rsi_root/" user@remote-server:~/rsi/
+```
+Then run the Orchestrator (Claude / Antigravity / remote coordinator) with `~/rsi/skills/` mounted, driving remote `tmux` worker sessions locally on the server—or drive them from your laptop via:
+```bash
+TMUX_HOST="user@remote-server" "$rsi_root/skills/rsi-research-orchestrator/scripts/tmux_orchestrator.sh" status proj:0.0
+```
+
+The `paper-ingest` skill's HTML conversion runs locally. PDF conversion requires a separate `docling-converter` helper and an SSH-accessible Docling environment. [Paper ingest dependencies](skills/paper-ingest/references/environment.md).
+
+## Licenses
+
+RSI uses the repository's [GPL-3.0 license](LICENSE). Bundled components with their own license retain their terms.
+
+- `academic-search` and `grilling` use MIT. [Academic Search license](skills/academic-search/LICENSE), [Grilling license](skills/grilling/LICENSE).
+- `brainstorming` and `writing-plans` are adapted from Superpowers, which uses MIT. [Superpowers source and license](https://github.com/obra/superpowers/blob/main/LICENSE).
+- `idea-evaluator` declares CC BY 4.0. [Idea Evaluator](skills/idea-evaluator/SKILL.md).
+- The ARS and Experiment Agent sources bundled under `academic-research-suite/ars/` use CC BY-NC 4.0. [ARS license](skills/academic-research-suite/ars/LICENSE), [Experiment Agent license](skills/academic-research-suite/ars/experiment-agent/LICENSE), [upstream source revisions](skills/academic-research-suite/manifest.json).

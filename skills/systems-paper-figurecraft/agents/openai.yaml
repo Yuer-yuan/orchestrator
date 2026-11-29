@@ -1,0 +1,4 @@
+interface:
+  display_name: "Systems Paper Figurecraft"
+  short_description: "Create compact, editable vector paper figures"
+  default_prompt: "Use $systems-paper-figurecraft to create a compact systems-paper figure with editable vector source, a vector PDF, and validation at the paper's actual column width."

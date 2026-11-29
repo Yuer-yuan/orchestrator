@@ -1,0 +1,4 @@
+interface:
+  display_name: "论文导入 PDF / HTML"
+  short_description: "Import PDFs on GPU and HTML locally"
+  default_prompt: "使用 $paper-ingest 导入这篇 PDF 或 HTML 论文，生成可阅读的正文、图片和表格并核验结果。"
